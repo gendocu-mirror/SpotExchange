@@ -67,7 +67,7 @@ func (OrderType) EnumDescriptor() ([]byte, []int) {
 	return file_service_proto_rawDescGZIP(), []int{0}
 }
 
-// [Example]{"order_type": "Buy", "asset_id": "APPL", "volume": 2", "order_id": "12345"}
+// [Example]{"order_type": "Buy", "asset_id": "APPL", "volume": "2", "order_id": "12345"}
 type Order struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
