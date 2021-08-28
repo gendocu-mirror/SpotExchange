@@ -67,12 +67,13 @@ func (OrderType) EnumDescriptor() ([]byte, []int) {
 	return file_service_proto_rawDescGZIP(), []int{0}
 }
 
+// [Example]{"order_type": Buy, "asset_id": "APPL", "volume": 2", "order_id": "12345"}
 type Order struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	OrderType OrderType `protobuf:"varint,1,opt,name=order_type,json=orderType,proto3,enum=gendocu.spot_exchange.OrderType" json:"order_type,omitempty"`
+	OrderType OrderType `protobuf:"varint,1,opt,name=order_type,json=orderType,proto3,enum=gendocu.spot_exchange.OrderType" json:"order_type,omitempty"` // Buy or sell orders
 	AssetId   string    `protobuf:"bytes,2,opt,name=asset_id,json=assetId,proto3" json:"asset_id,omitempty"`
 	Volume    int32     `protobuf:"varint,3,opt,name=volume,proto3" json:"volume,omitempty"`
 	OrderId   string    `protobuf:"bytes,4,opt,name=order_id,json=orderId,proto3" json:"order_id,omitempty"`
