@@ -28,7 +28,7 @@ class SpotExchangeStub(object):
                 )
         self.Balance = channel.unary_unary(
                 '/gendocu.spot_exchange.SpotExchange/Balance',
-                request_serializer=google_dot_protobuf_dot_empty__pb2.Empty.SerializeToString,
+                request_serializer=service__pb2.BalanceRequest.SerializeToString,
                 response_deserializer=service__pb2.BalanceResponse.FromString,
                 )
 
@@ -73,7 +73,7 @@ def add_SpotExchangeServicer_to_server(servicer, server):
             ),
             'Balance': grpc.unary_unary_rpc_method_handler(
                     servicer.Balance,
-                    request_deserializer=google_dot_protobuf_dot_empty__pb2.Empty.FromString,
+                    request_deserializer=service__pb2.BalanceRequest.FromString,
                     response_serializer=service__pb2.BalanceResponse.SerializeToString,
             ),
     }
@@ -133,7 +133,7 @@ class SpotExchange(object):
             timeout=None,
             metadata=None):
         return grpc.experimental.unary_unary(request, target, '/gendocu.spot_exchange.SpotExchange/Balance',
-            google_dot_protobuf_dot_empty__pb2.Empty.SerializeToString,
+            service__pb2.BalanceRequest.SerializeToString,
             service__pb2.BalanceResponse.FromString,
             options, channel_credentials,
             insecure, call_credentials, compression, wait_for_ready, timeout, metadata)

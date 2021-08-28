@@ -21,7 +21,7 @@ DESCRIPTOR = _descriptor.FileDescriptor(
   syntax='proto3',
   serialized_options=b'Z/git.gendocu.com/gendocu/SpotExchange.git/sdk/go',
   create_key=_descriptor._internal_create_key,
-  serialized_pb=b'\n\rservice.proto\x12\x15gendocu.spot_exchange\x1a\x1bgoogle/protobuf/empty.proto\"q\n\x05Order\x12\x34\n\norder_type\x18\x01 \x01(\x0e\x32 .gendocu.spot_exchange.OrderType\x12\x10\n\x08\x61sset_id\x18\x02 \x01(\t\x12\x0e\n\x06volume\x18\x03 \x01(\x05\x12\x10\n\x08order_id\x18\x04 \x01(\t\"P\n\x0cOrderRequest\x12\x12\n\naccount_id\x18\x01 \x01(\t\x12,\n\x06orders\x18\x02 \x01(\x0b\x32\x1c.gendocu.spot_exchange.Order\"S\n\x0f\x42\x61lanceResponse\x12\x12\n\naccount_id\x18\x01 \x01(\t\x12,\n\x06\x61ssets\x18\x02 \x03(\x0b\x32\x1c.gendocu.spot_exchange.Asset\"*\n\x05\x41sset\x12\x10\n\x08\x61sset_id\x18\x01 \x01(\t\x12\x0f\n\x07\x62\x61lance\x18\x02 \x01(\x05*\x1e\n\tOrderType\x12\x07\n\x03\x42uy\x10\x00\x12\x08\n\x04Sell\x10\x01\x32\xfa\x01\n\x0cSpotExchange\x12\x46\n\nListOrders\x12\x16.google.protobuf.Empty\x1a\x1c.gendocu.spot_exchange.Order\"\x00\x30\x01\x12U\n\nPlaceOrder\x12#.gendocu.spot_exchange.OrderRequest\x1a\x1c.gendocu.spot_exchange.Order\"\x00(\x01\x30\x01\x12K\n\x07\x42\x61lance\x12\x16.google.protobuf.Empty\x1a&.gendocu.spot_exchange.BalanceResponse\"\x00\x42\x31Z/git.gendocu.com/gendocu/SpotExchange.git/sdk/gob\x06proto3'
+  serialized_pb=b'\n\rservice.proto\x12\x15gendocu.spot_exchange\x1a\x1bgoogle/protobuf/empty.proto\"\x86\x01\n\x05Order\x12\x34\n\norder_type\x18\x01 \x01(\x0e\x32 .gendocu.spot_exchange.OrderType\x12\x10\n\x08\x61sset_id\x18\x02 \x01(\t\x12\x0e\n\x06volume\x18\x03 \x01(\x05\x12\x10\n\x08order_id\x18\x04 \x01(\t\x12\x13\n\x0bprice_limit\x18\x05 \x01(\x05\"O\n\x0cOrderRequest\x12\x12\n\naccount_id\x18\x01 \x01(\t\x12+\n\x05order\x18\x02 \x01(\x0b\x32\x1c.gendocu.spot_exchange.Order\"$\n\x0e\x42\x61lanceRequest\x12\x12\n\naccount_id\x18\x01 \x01(\t\"S\n\x0f\x42\x61lanceResponse\x12\x12\n\naccount_id\x18\x01 \x01(\t\x12,\n\x06\x61ssets\x18\x02 \x03(\x0b\x32\x1c.gendocu.spot_exchange.Asset\"*\n\x05\x41sset\x12\x10\n\x08\x61sset_id\x18\x01 \x01(\t\x12\x0f\n\x07\x62\x61lance\x18\x02 \x01(\x05*\x1e\n\tOrderType\x12\x07\n\x03\x42uy\x10\x00\x12\x08\n\x04Sell\x10\x01\x32\x89\x02\n\x0cSpotExchange\x12\x46\n\nListOrders\x12\x16.google.protobuf.Empty\x1a\x1c.gendocu.spot_exchange.Order\"\x00\x30\x01\x12U\n\nPlaceOrder\x12#.gendocu.spot_exchange.OrderRequest\x1a\x1c.gendocu.spot_exchange.Order\"\x00(\x01\x30\x01\x12Z\n\x07\x42\x61lance\x12%.gendocu.spot_exchange.BalanceRequest\x1a&.gendocu.spot_exchange.BalanceResponse\"\x00\x42\x31Z/git.gendocu.com/gendocu/SpotExchange.git/sdk/gob\x06proto3'
   ,
   dependencies=[google_dot_protobuf_dot_empty__pb2.DESCRIPTOR,])
 
@@ -45,8 +45,8 @@ _ORDERTYPE = _descriptor.EnumDescriptor(
   ],
   containing_type=None,
   serialized_options=None,
-  serialized_start=395,
-  serialized_end=425,
+  serialized_start=454,
+  serialized_end=484,
 )
 _sym_db.RegisterEnumDescriptor(_ORDERTYPE)
 
@@ -92,6 +92,13 @@ _ORDER = _descriptor.Descriptor(
       message_type=None, enum_type=None, containing_type=None,
       is_extension=False, extension_scope=None,
       serialized_options=None, file=DESCRIPTOR,  create_key=_descriptor._internal_create_key),
+    _descriptor.FieldDescriptor(
+      name='price_limit', full_name='gendocu.spot_exchange.Order.price_limit', index=4,
+      number=5, type=5, cpp_type=1, label=1,
+      has_default_value=False, default_value=0,
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR,  create_key=_descriptor._internal_create_key),
   ],
   extensions=[
   ],
@@ -104,8 +111,8 @@ _ORDER = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=69,
-  serialized_end=182,
+  serialized_start=70,
+  serialized_end=204,
 )
 
 
@@ -125,7 +132,7 @@ _ORDERREQUEST = _descriptor.Descriptor(
       is_extension=False, extension_scope=None,
       serialized_options=None, file=DESCRIPTOR,  create_key=_descriptor._internal_create_key),
     _descriptor.FieldDescriptor(
-      name='orders', full_name='gendocu.spot_exchange.OrderRequest.orders', index=1,
+      name='order', full_name='gendocu.spot_exchange.OrderRequest.order', index=1,
       number=2, type=11, cpp_type=10, label=1,
       has_default_value=False, default_value=None,
       message_type=None, enum_type=None, containing_type=None,
@@ -143,8 +150,40 @@ _ORDERREQUEST = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=184,
-  serialized_end=264,
+  serialized_start=206,
+  serialized_end=285,
+)
+
+
+_BALANCEREQUEST = _descriptor.Descriptor(
+  name='BalanceRequest',
+  full_name='gendocu.spot_exchange.BalanceRequest',
+  filename=None,
+  file=DESCRIPTOR,
+  containing_type=None,
+  create_key=_descriptor._internal_create_key,
+  fields=[
+    _descriptor.FieldDescriptor(
+      name='account_id', full_name='gendocu.spot_exchange.BalanceRequest.account_id', index=0,
+      number=1, type=9, cpp_type=9, label=1,
+      has_default_value=False, default_value=b"".decode('utf-8'),
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR,  create_key=_descriptor._internal_create_key),
+  ],
+  extensions=[
+  ],
+  nested_types=[],
+  enum_types=[
+  ],
+  serialized_options=None,
+  is_extendable=False,
+  syntax='proto3',
+  extension_ranges=[],
+  oneofs=[
+  ],
+  serialized_start=287,
+  serialized_end=323,
 )
 
 
@@ -182,8 +221,8 @@ _BALANCERESPONSE = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=266,
-  serialized_end=349,
+  serialized_start=325,
+  serialized_end=408,
 )
 
 
@@ -221,15 +260,16 @@ _ASSET = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=351,
-  serialized_end=393,
+  serialized_start=410,
+  serialized_end=452,
 )
 
 _ORDER.fields_by_name['order_type'].enum_type = _ORDERTYPE
-_ORDERREQUEST.fields_by_name['orders'].message_type = _ORDER
+_ORDERREQUEST.fields_by_name['order'].message_type = _ORDER
 _BALANCERESPONSE.fields_by_name['assets'].message_type = _ASSET
 DESCRIPTOR.message_types_by_name['Order'] = _ORDER
 DESCRIPTOR.message_types_by_name['OrderRequest'] = _ORDERREQUEST
+DESCRIPTOR.message_types_by_name['BalanceRequest'] = _BALANCEREQUEST
 DESCRIPTOR.message_types_by_name['BalanceResponse'] = _BALANCERESPONSE
 DESCRIPTOR.message_types_by_name['Asset'] = _ASSET
 DESCRIPTOR.enum_types_by_name['OrderType'] = _ORDERTYPE
@@ -248,6 +288,13 @@ OrderRequest = _reflection.GeneratedProtocolMessageType('OrderRequest', (_messag
   # @@protoc_insertion_point(class_scope:gendocu.spot_exchange.OrderRequest)
   })
 _sym_db.RegisterMessage(OrderRequest)
+
+BalanceRequest = _reflection.GeneratedProtocolMessageType('BalanceRequest', (_message.Message,), {
+  'DESCRIPTOR' : _BALANCEREQUEST,
+  '__module__' : 'service_pb2'
+  # @@protoc_insertion_point(class_scope:gendocu.spot_exchange.BalanceRequest)
+  })
+_sym_db.RegisterMessage(BalanceRequest)
 
 BalanceResponse = _reflection.GeneratedProtocolMessageType('BalanceResponse', (_message.Message,), {
   'DESCRIPTOR' : _BALANCERESPONSE,
@@ -273,8 +320,8 @@ _SPOTEXCHANGE = _descriptor.ServiceDescriptor(
   index=0,
   serialized_options=None,
   create_key=_descriptor._internal_create_key,
-  serialized_start=428,
-  serialized_end=678,
+  serialized_start=487,
+  serialized_end=752,
   methods=[
   _descriptor.MethodDescriptor(
     name='ListOrders',
@@ -301,7 +348,7 @@ _SPOTEXCHANGE = _descriptor.ServiceDescriptor(
     full_name='gendocu.spot_exchange.SpotExchange.Balance',
     index=2,
     containing_service=None,
-    input_type=google_dot_protobuf_dot_empty__pb2._EMPTY,
+    input_type=_BALANCEREQUEST,
     output_type=_BALANCERESPONSE,
     serialized_options=None,
     create_key=_descriptor._internal_create_key,

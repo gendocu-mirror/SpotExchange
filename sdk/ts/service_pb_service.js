@@ -36,7 +36,7 @@ SpotExchange.Balance = {
   service: SpotExchange,
   requestStream: false,
   responseStream: false,
-  requestType: google_protobuf_empty_pb.Empty,
+  requestType: service_pb.BalanceRequest,
   responseType: service_pb.BalanceResponse
 };
 

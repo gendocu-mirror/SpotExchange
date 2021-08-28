@@ -30,7 +30,7 @@ type SpotExchangeBalance = {
   readonly service: typeof SpotExchange;
   readonly requestStream: false;
   readonly responseStream: false;
-  readonly requestType: typeof google_protobuf_empty_pb.Empty;
+  readonly requestType: typeof service_pb.BalanceRequest;
   readonly responseType: typeof service_pb.BalanceResponse;
 };
 
@@ -76,12 +76,12 @@ export class SpotExchangeClient {
   listOrders(requestMessage: google_protobuf_empty_pb.Empty, metadata?: grpc.Metadata): ResponseStream<service_pb.Order>;
   placeOrder(metadata?: grpc.Metadata): BidirectionalStream<service_pb.OrderRequest, service_pb.Order>;
   balance(
-    requestMessage: google_protobuf_empty_pb.Empty,
+    requestMessage: service_pb.BalanceRequest,
     metadata: grpc.Metadata,
     callback: (error: ServiceError|null, responseMessage: service_pb.BalanceResponse|null) => void
   ): UnaryResponse;
   balance(
-    requestMessage: google_protobuf_empty_pb.Empty,
+    requestMessage: service_pb.BalanceRequest,
     callback: (error: ServiceError|null, responseMessage: service_pb.BalanceResponse|null) => void
   ): UnaryResponse;
 }

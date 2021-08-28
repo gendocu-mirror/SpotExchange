@@ -24,7 +24,7 @@ type SpotExchangeClient interface {
 	// Places the order on the spot exchange - the response stream returns all accepted by market orders.
 	PlaceOrder(ctx context.Context, opts ...grpc.CallOption) (SpotExchange_PlaceOrderClient, error)
 	// Returns your account balance.
-	Balance(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*BalanceResponse, error)
+	Balance(ctx context.Context, in *BalanceRequest, opts ...grpc.CallOption) (*BalanceResponse, error)
 }
 
 type spotExchangeClient struct {
@@ -98,7 +98,7 @@ func (x *spotExchangePlaceOrderClient) Recv() (*Order, error) {
 	return m, nil
 }
 
-func (c *spotExchangeClient) Balance(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*BalanceResponse, error) {
+func (c *spotExchangeClient) Balance(ctx context.Context, in *BalanceRequest, opts ...grpc.CallOption) (*BalanceResponse, error) {
 	out := new(BalanceResponse)
 	err := c.cc.Invoke(ctx, "/gendocu.spot_exchange.SpotExchange/Balance", in, out, opts...)
 	if err != nil {
@@ -116,7 +116,7 @@ type SpotExchangeServer interface {
 	// Places the order on the spot exchange - the response stream returns all accepted by market orders.
 	PlaceOrder(SpotExchange_PlaceOrderServer) error
 	// Returns your account balance.
-	Balance(context.Context, *emptypb.Empty) (*BalanceResponse, error)
+	Balance(context.Context, *BalanceRequest) (*BalanceResponse, error)
 	mustEmbedUnimplementedSpotExchangeServer()
 }
 
@@ -130,7 +130,7 @@ func (UnimplementedSpotExchangeServer) ListOrders(*emptypb.Empty, SpotExchange_L
 func (UnimplementedSpotExchangeServer) PlaceOrder(SpotExchange_PlaceOrderServer) error {
 	return status.Errorf(codes.Unimplemented, "method PlaceOrder not implemented")
 }
-func (UnimplementedSpotExchangeServer) Balance(context.Context, *emptypb.Empty) (*BalanceResponse, error) {
+func (UnimplementedSpotExchangeServer) Balance(context.Context, *BalanceRequest) (*BalanceResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Balance not implemented")
 }
 func (UnimplementedSpotExchangeServer) mustEmbedUnimplementedSpotExchangeServer() {}
@@ -194,7 +194,7 @@ func (x *spotExchangePlaceOrderServer) Recv() (*OrderRequest, error) {
 }
 
 func _SpotExchange_Balance_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(emptypb.Empty)
+	in := new(BalanceRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -206,7 +206,7 @@ func _SpotExchange_Balance_Handler(srv interface{}, ctx context.Context, dec fun
 		FullMethod: "/gendocu.spot_exchange.SpotExchange/Balance",
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SpotExchangeServer).Balance(ctx, req.(*emptypb.Empty))
+		return srv.(SpotExchangeServer).Balance(ctx, req.(*BalanceRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }

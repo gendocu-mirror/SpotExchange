@@ -19,6 +19,9 @@ export class Order extends jspb.Message {
   getOrderId(): string;
   setOrderId(value: string): void;
 
+  getPriceLimit(): number;
+  setPriceLimit(value: number): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): Order.AsObject;
   static toObject(includeInstance: boolean, msg: Order): Order.AsObject;
@@ -35,6 +38,7 @@ export namespace Order {
     assetId: string,
     volume: number,
     orderId: string,
+    priceLimit: number,
   }
 }
 
@@ -42,10 +46,10 @@ export class OrderRequest extends jspb.Message {
   getAccountId(): string;
   setAccountId(value: string): void;
 
-  hasOrders(): boolean;
-  clearOrders(): void;
-  getOrders(): Order | undefined;
-  setOrders(value?: Order): void;
+  hasOrder(): boolean;
+  clearOrder(): void;
+  getOrder(): Order | undefined;
+  setOrder(value?: Order): void;
 
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): OrderRequest.AsObject;
@@ -60,7 +64,27 @@ export class OrderRequest extends jspb.Message {
 export namespace OrderRequest {
   export type AsObject = {
     accountId: string,
-    orders?: Order.AsObject,
+    order?: Order.AsObject,
+  }
+}
+
+export class BalanceRequest extends jspb.Message {
+  getAccountId(): string;
+  setAccountId(value: string): void;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): BalanceRequest.AsObject;
+  static toObject(includeInstance: boolean, msg: BalanceRequest): BalanceRequest.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: BalanceRequest, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): BalanceRequest;
+  static deserializeBinaryFromReader(message: BalanceRequest, reader: jspb.BinaryReader): BalanceRequest;
+}
+
+export namespace BalanceRequest {
+  export type AsObject = {
+    accountId: string,
   }
 }
 
