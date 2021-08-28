@@ -22,7 +22,7 @@ type SpotExchangeClient interface {
 	// List all orders available on market.
 	ListOrders(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (SpotExchange_ListOrdersClient, error)
 	// Places the order on the spot exchange - the response stream returns all accepted by market orders.
-	MakeOrder(ctx context.Context, opts ...grpc.CallOption) (SpotExchange_MakeOrderClient, error)
+	PlaceOrder(ctx context.Context, opts ...grpc.CallOption) (SpotExchange_PlaceOrderClient, error)
 	// Returns your account balance.
 	Balance(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*BalanceResponse, error)
 }
@@ -67,30 +67,30 @@ func (x *spotExchangeListOrdersClient) Recv() (*Order, error) {
 	return m, nil
 }
 
-func (c *spotExchangeClient) MakeOrder(ctx context.Context, opts ...grpc.CallOption) (SpotExchange_MakeOrderClient, error) {
-	stream, err := c.cc.NewStream(ctx, &SpotExchange_ServiceDesc.Streams[1], "/gendocu.spot_exchange.SpotExchange/MakeOrder", opts...)
+func (c *spotExchangeClient) PlaceOrder(ctx context.Context, opts ...grpc.CallOption) (SpotExchange_PlaceOrderClient, error) {
+	stream, err := c.cc.NewStream(ctx, &SpotExchange_ServiceDesc.Streams[1], "/gendocu.spot_exchange.SpotExchange/PlaceOrder", opts...)
 	if err != nil {
 		return nil, err
 	}
-	x := &spotExchangeMakeOrderClient{stream}
+	x := &spotExchangePlaceOrderClient{stream}
 	return x, nil
 }
 
-type SpotExchange_MakeOrderClient interface {
+type SpotExchange_PlaceOrderClient interface {
 	Send(*OrderRequest) error
 	Recv() (*Order, error)
 	grpc.ClientStream
 }
 
-type spotExchangeMakeOrderClient struct {
+type spotExchangePlaceOrderClient struct {
 	grpc.ClientStream
 }
 
-func (x *spotExchangeMakeOrderClient) Send(m *OrderRequest) error {
+func (x *spotExchangePlaceOrderClient) Send(m *OrderRequest) error {
 	return x.ClientStream.SendMsg(m)
 }
 
-func (x *spotExchangeMakeOrderClient) Recv() (*Order, error) {
+func (x *spotExchangePlaceOrderClient) Recv() (*Order, error) {
 	m := new(Order)
 	if err := x.ClientStream.RecvMsg(m); err != nil {
 		return nil, err
@@ -114,7 +114,7 @@ type SpotExchangeServer interface {
 	// List all orders available on market.
 	ListOrders(*emptypb.Empty, SpotExchange_ListOrdersServer) error
 	// Places the order on the spot exchange - the response stream returns all accepted by market orders.
-	MakeOrder(SpotExchange_MakeOrderServer) error
+	PlaceOrder(SpotExchange_PlaceOrderServer) error
 	// Returns your account balance.
 	Balance(context.Context, *emptypb.Empty) (*BalanceResponse, error)
 	mustEmbedUnimplementedSpotExchangeServer()
@@ -127,8 +127,8 @@ type UnimplementedSpotExchangeServer struct {
 func (UnimplementedSpotExchangeServer) ListOrders(*emptypb.Empty, SpotExchange_ListOrdersServer) error {
 	return status.Errorf(codes.Unimplemented, "method ListOrders not implemented")
 }
-func (UnimplementedSpotExchangeServer) MakeOrder(SpotExchange_MakeOrderServer) error {
-	return status.Errorf(codes.Unimplemented, "method MakeOrder not implemented")
+func (UnimplementedSpotExchangeServer) PlaceOrder(SpotExchange_PlaceOrderServer) error {
+	return status.Errorf(codes.Unimplemented, "method PlaceOrder not implemented")
 }
 func (UnimplementedSpotExchangeServer) Balance(context.Context, *emptypb.Empty) (*BalanceResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Balance not implemented")
@@ -167,25 +167,25 @@ func (x *spotExchangeListOrdersServer) Send(m *Order) error {
 	return x.ServerStream.SendMsg(m)
 }
 
-func _SpotExchange_MakeOrder_Handler(srv interface{}, stream grpc.ServerStream) error {
-	return srv.(SpotExchangeServer).MakeOrder(&spotExchangeMakeOrderServer{stream})
+func _SpotExchange_PlaceOrder_Handler(srv interface{}, stream grpc.ServerStream) error {
+	return srv.(SpotExchangeServer).PlaceOrder(&spotExchangePlaceOrderServer{stream})
 }
 
-type SpotExchange_MakeOrderServer interface {
+type SpotExchange_PlaceOrderServer interface {
 	Send(*Order) error
 	Recv() (*OrderRequest, error)
 	grpc.ServerStream
 }
 
-type spotExchangeMakeOrderServer struct {
+type spotExchangePlaceOrderServer struct {
 	grpc.ServerStream
 }
 
-func (x *spotExchangeMakeOrderServer) Send(m *Order) error {
+func (x *spotExchangePlaceOrderServer) Send(m *Order) error {
 	return x.ServerStream.SendMsg(m)
 }
 
-func (x *spotExchangeMakeOrderServer) Recv() (*OrderRequest, error) {
+func (x *spotExchangePlaceOrderServer) Recv() (*OrderRequest, error) {
 	m := new(OrderRequest)
 	if err := x.ServerStream.RecvMsg(m); err != nil {
 		return nil, err
@@ -230,8 +230,8 @@ var SpotExchange_ServiceDesc = grpc.ServiceDesc{
 			ServerStreams: true,
 		},
 		{
-			StreamName:    "MakeOrder",
-			Handler:       _SpotExchange_MakeOrder_Handler,
+			StreamName:    "PlaceOrder",
+			Handler:       _SpotExchange_PlaceOrder_Handler,
 			ServerStreams: true,
 			ClientStreams: true,
 		},

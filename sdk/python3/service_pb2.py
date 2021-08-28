@@ -21,7 +21,7 @@ DESCRIPTOR = _descriptor.FileDescriptor(
   syntax='proto3',
   serialized_options=b'Z/git.gendocu.com/gendocu/SpotExchange.git/sdk/go',
   create_key=_descriptor._internal_create_key,
-  serialized_pb=b'\n\rservice.proto\x12\x15gendocu.spot_exchange\x1a\x1bgoogle/protobuf/empty.proto\"q\n\x05Order\x12\x34\n\norder_type\x18\x01 \x01(\x0e\x32 .gendocu.spot_exchange.OrderType\x12\x10\n\x08\x61sset_id\x18\x02 \x01(\t\x12\x0e\n\x06volume\x18\x03 \x01(\x05\x12\x10\n\x08order_id\x18\x04 \x01(\t\"P\n\x0cOrderRequest\x12\x12\n\naccount_id\x18\x01 \x01(\t\x12,\n\x06orders\x18\x02 \x01(\x0b\x32\x1c.gendocu.spot_exchange.Order\"S\n\x0f\x42\x61lanceResponse\x12\x12\n\naccount_id\x18\x01 \x01(\t\x12,\n\x06\x61ssets\x18\x02 \x03(\x0b\x32\x1c.gendocu.spot_exchange.Asset\"*\n\x05\x41sset\x12\x10\n\x08\x61sset_id\x18\x01 \x01(\t\x12\x0f\n\x07\x62\x61lance\x18\x02 \x01(\x05*\x1e\n\tOrderType\x12\x07\n\x03\x42uy\x10\x00\x12\x08\n\x04Sell\x10\x01\x32\xf9\x01\n\x0cSpotExchange\x12\x46\n\nListOrders\x12\x16.google.protobuf.Empty\x1a\x1c.gendocu.spot_exchange.Order\"\x00\x30\x01\x12T\n\tMakeOrder\x12#.gendocu.spot_exchange.OrderRequest\x1a\x1c.gendocu.spot_exchange.Order\"\x00(\x01\x30\x01\x12K\n\x07\x42\x61lance\x12\x16.google.protobuf.Empty\x1a&.gendocu.spot_exchange.BalanceResponse\"\x00\x42\x31Z/git.gendocu.com/gendocu/SpotExchange.git/sdk/gob\x06proto3'
+  serialized_pb=b'\n\rservice.proto\x12\x15gendocu.spot_exchange\x1a\x1bgoogle/protobuf/empty.proto\"q\n\x05Order\x12\x34\n\norder_type\x18\x01 \x01(\x0e\x32 .gendocu.spot_exchange.OrderType\x12\x10\n\x08\x61sset_id\x18\x02 \x01(\t\x12\x0e\n\x06volume\x18\x03 \x01(\x05\x12\x10\n\x08order_id\x18\x04 \x01(\t\"P\n\x0cOrderRequest\x12\x12\n\naccount_id\x18\x01 \x01(\t\x12,\n\x06orders\x18\x02 \x01(\x0b\x32\x1c.gendocu.spot_exchange.Order\"S\n\x0f\x42\x61lanceResponse\x12\x12\n\naccount_id\x18\x01 \x01(\t\x12,\n\x06\x61ssets\x18\x02 \x03(\x0b\x32\x1c.gendocu.spot_exchange.Asset\"*\n\x05\x41sset\x12\x10\n\x08\x61sset_id\x18\x01 \x01(\t\x12\x0f\n\x07\x62\x61lance\x18\x02 \x01(\x05*\x1e\n\tOrderType\x12\x07\n\x03\x42uy\x10\x00\x12\x08\n\x04Sell\x10\x01\x32\xfa\x01\n\x0cSpotExchange\x12\x46\n\nListOrders\x12\x16.google.protobuf.Empty\x1a\x1c.gendocu.spot_exchange.Order\"\x00\x30\x01\x12U\n\nPlaceOrder\x12#.gendocu.spot_exchange.OrderRequest\x1a\x1c.gendocu.spot_exchange.Order\"\x00(\x01\x30\x01\x12K\n\x07\x42\x61lance\x12\x16.google.protobuf.Empty\x1a&.gendocu.spot_exchange.BalanceResponse\"\x00\x42\x31Z/git.gendocu.com/gendocu/SpotExchange.git/sdk/gob\x06proto3'
   ,
   dependencies=[google_dot_protobuf_dot_empty__pb2.DESCRIPTOR,])
 
@@ -274,7 +274,7 @@ _SPOTEXCHANGE = _descriptor.ServiceDescriptor(
   serialized_options=None,
   create_key=_descriptor._internal_create_key,
   serialized_start=428,
-  serialized_end=677,
+  serialized_end=678,
   methods=[
   _descriptor.MethodDescriptor(
     name='ListOrders',
@@ -287,8 +287,8 @@ _SPOTEXCHANGE = _descriptor.ServiceDescriptor(
     create_key=_descriptor._internal_create_key,
   ),
   _descriptor.MethodDescriptor(
-    name='MakeOrder',
-    full_name='gendocu.spot_exchange.SpotExchange.MakeOrder',
+    name='PlaceOrder',
+    full_name='gendocu.spot_exchange.SpotExchange.PlaceOrder',
     index=1,
     containing_service=None,
     input_type=_ORDERREQUEST,

@@ -22,8 +22,8 @@ SpotExchange.ListOrders = {
   responseType: service_pb.Order
 };
 
-SpotExchange.MakeOrder = {
-  methodName: "MakeOrder",
+SpotExchange.PlaceOrder = {
+  methodName: "PlaceOrder",
   service: SpotExchange,
   requestStream: true,
   responseStream: true,
@@ -86,13 +86,13 @@ SpotExchangeClient.prototype.listOrders = function listOrders(requestMessage, me
   };
 };
 
-SpotExchangeClient.prototype.makeOrder = function makeOrder(metadata) {
+SpotExchangeClient.prototype.placeOrder = function placeOrder(metadata) {
   var listeners = {
     data: [],
     end: [],
     status: []
   };
-  var client = grpc.client(SpotExchange.MakeOrder, {
+  var client = grpc.client(SpotExchange.PlaceOrder, {
     host: this.serviceHost,
     metadata: metadata,
     transport: this.options.transport

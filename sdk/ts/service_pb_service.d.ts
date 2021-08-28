@@ -16,7 +16,7 @@ type SpotExchangeListOrders = {
   readonly responseType: typeof service_pb.Order;
 };
 
-type SpotExchangeMakeOrder = {
+type SpotExchangePlaceOrder = {
   readonly methodName: string;
   readonly service: typeof SpotExchange;
   readonly requestStream: true;
@@ -37,7 +37,7 @@ type SpotExchangeBalance = {
 export class SpotExchange {
   static readonly serviceName: string;
   static readonly ListOrders: SpotExchangeListOrders;
-  static readonly MakeOrder: SpotExchangeMakeOrder;
+  static readonly PlaceOrder: SpotExchangePlaceOrder;
   static readonly Balance: SpotExchangeBalance;
 }
 
@@ -74,7 +74,7 @@ export class SpotExchangeClient {
 
   constructor(serviceHost: string, options?: grpc.RpcOptions);
   listOrders(requestMessage: google_protobuf_empty_pb.Empty, metadata?: grpc.Metadata): ResponseStream<service_pb.Order>;
-  makeOrder(metadata?: grpc.Metadata): BidirectionalStream<service_pb.OrderRequest, service_pb.Order>;
+  placeOrder(metadata?: grpc.Metadata): BidirectionalStream<service_pb.OrderRequest, service_pb.Order>;
   balance(
     requestMessage: google_protobuf_empty_pb.Empty,
     metadata: grpc.Metadata,

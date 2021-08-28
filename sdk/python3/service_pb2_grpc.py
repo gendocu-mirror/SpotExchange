@@ -21,8 +21,8 @@ class SpotExchangeStub(object):
                 request_serializer=google_dot_protobuf_dot_empty__pb2.Empty.SerializeToString,
                 response_deserializer=service__pb2.Order.FromString,
                 )
-        self.MakeOrder = channel.stream_stream(
-                '/gendocu.spot_exchange.SpotExchange/MakeOrder',
+        self.PlaceOrder = channel.stream_stream(
+                '/gendocu.spot_exchange.SpotExchange/PlaceOrder',
                 request_serializer=service__pb2.OrderRequest.SerializeToString,
                 response_deserializer=service__pb2.Order.FromString,
                 )
@@ -44,7 +44,7 @@ class SpotExchangeServicer(object):
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
-    def MakeOrder(self, request_iterator, context):
+    def PlaceOrder(self, request_iterator, context):
         """Places the order on the spot exchange - the response stream returns all accepted by market orders.
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
@@ -66,8 +66,8 @@ def add_SpotExchangeServicer_to_server(servicer, server):
                     request_deserializer=google_dot_protobuf_dot_empty__pb2.Empty.FromString,
                     response_serializer=service__pb2.Order.SerializeToString,
             ),
-            'MakeOrder': grpc.stream_stream_rpc_method_handler(
-                    servicer.MakeOrder,
+            'PlaceOrder': grpc.stream_stream_rpc_method_handler(
+                    servicer.PlaceOrder,
                     request_deserializer=service__pb2.OrderRequest.FromString,
                     response_serializer=service__pb2.Order.SerializeToString,
             ),
@@ -105,7 +105,7 @@ class SpotExchange(object):
             insecure, call_credentials, compression, wait_for_ready, timeout, metadata)
 
     @staticmethod
-    def MakeOrder(request_iterator,
+    def PlaceOrder(request_iterator,
             target,
             options=(),
             channel_credentials=None,
@@ -115,7 +115,7 @@ class SpotExchange(object):
             wait_for_ready=None,
             timeout=None,
             metadata=None):
-        return grpc.experimental.stream_stream(request_iterator, target, '/gendocu.spot_exchange.SpotExchange/MakeOrder',
+        return grpc.experimental.stream_stream(request_iterator, target, '/gendocu.spot_exchange.SpotExchange/PlaceOrder',
             service__pb2.OrderRequest.SerializeToString,
             service__pb2.Order.FromString,
             options, channel_credentials,
