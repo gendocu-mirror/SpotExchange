@@ -92,11 +92,8 @@ export class BalanceResponse extends jspb.Message {
   getAccountId(): string;
   setAccountId(value: string): void;
 
-  clearAssetsList(): void;
-  getAssetsList(): Array<Asset>;
-  setAssetsList(value: Array<Asset>): void;
-  addAssets(value?: Asset, index?: number): Asset;
-
+  getAssetsMap(): jspb.Map<string, number>;
+  clearAssetsMap(): void;
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): BalanceResponse.AsObject;
   static toObject(includeInstance: boolean, msg: BalanceResponse): BalanceResponse.AsObject;
@@ -110,31 +107,7 @@ export class BalanceResponse extends jspb.Message {
 export namespace BalanceResponse {
   export type AsObject = {
     accountId: string,
-    assetsList: Array<Asset.AsObject>,
-  }
-}
-
-export class Asset extends jspb.Message {
-  getAssetId(): string;
-  setAssetId(value: string): void;
-
-  getBalance(): number;
-  setBalance(value: number): void;
-
-  serializeBinary(): Uint8Array;
-  toObject(includeInstance?: boolean): Asset.AsObject;
-  static toObject(includeInstance: boolean, msg: Asset): Asset.AsObject;
-  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
-  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
-  static serializeBinaryToWriter(message: Asset, writer: jspb.BinaryWriter): void;
-  static deserializeBinary(bytes: Uint8Array): Asset;
-  static deserializeBinaryFromReader(message: Asset, reader: jspb.BinaryReader): Asset;
-}
-
-export namespace Asset {
-  export type AsObject = {
-    assetId: string,
-    balance: number,
+    assetsMap: Array<[string, number]>,
   }
 }
 
