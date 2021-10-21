@@ -18,6 +18,9 @@ export class CheckedExpr extends jspb.Message {
   getSourceInfo(): google_api_expr_v1alpha1_syntax_pb.SourceInfo | undefined;
   setSourceInfo(value?: google_api_expr_v1alpha1_syntax_pb.SourceInfo): void;
 
+  getExprVersion(): string;
+  setExprVersion(value: string): void;
+
   hasExpr(): boolean;
   clearExpr(): void;
   getExpr(): google_api_expr_v1alpha1_syntax_pb.Expr | undefined;
@@ -38,6 +41,7 @@ export namespace CheckedExpr {
     referenceMapMap: Array<[number, Reference.AsObject]>,
     typeMapMap: Array<[number, Type.AsObject]>,
     sourceInfo?: google_api_expr_v1alpha1_syntax_pb.SourceInfo.AsObject,
+    exprVersion: string,
     expr?: google_api_expr_v1alpha1_syntax_pb.Expr.AsObject,
   }
 }
