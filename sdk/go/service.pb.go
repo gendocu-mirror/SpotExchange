@@ -67,7 +67,7 @@ func (OrderType) EnumDescriptor() ([]byte, []int) {
 	return file_service_proto_rawDescGZIP(), []int{0}
 }
 
-// [Example]{"order_type": 0, "asset_id": "APPL", "volume": "2", "order_id": "12345"}
+// [Example]{"order_type": 0, "asset_id": "APPL", "volume": "2", "order_id": "order::NYC::12345"}
 type Order struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
@@ -147,6 +147,7 @@ func (x *Order) GetPriceLimit() int32 {
 	return 0
 }
 
+// [Example]{"account_id": "account::USA:2132231"}
 type OrderRequest struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
@@ -202,6 +203,7 @@ func (x *OrderRequest) GetOrder() *Order {
 	return nil
 }
 
+// [Example]{"account_id": "account::USA:2132231"}
 type BalanceRequest struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
@@ -249,7 +251,7 @@ func (x *BalanceRequest) GetAccountId() string {
 	return ""
 }
 
-// [Example]{"account_id": "asds-fdsasd12-213-231"}
+// [Example]{"account_id": "account::USA:2132231"}
 type BalanceResponse struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache

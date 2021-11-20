@@ -65,7 +65,7 @@ namespace Gendocu.SpotExchange {
 
   #region Messages
   /// <summary>
-  /// [Example]{"order_type": 0, "asset_id": "APPL", "volume": "2", "order_id": "12345"}
+  /// [Example]{"order_type": 0, "asset_id": "APPL", "volume": "2", "order_id": "order::NYC::12345"}
   /// </summary>
   public sealed partial class Order : pb::IMessage<Order>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
@@ -392,6 +392,9 @@ namespace Gendocu.SpotExchange {
 
   }
 
+  /// <summary>
+  /// [Example]{"account_id": "account::USA:2132231"}
+  /// </summary>
   public sealed partial class OrderRequest : pb::IMessage<OrderRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -609,6 +612,9 @@ namespace Gendocu.SpotExchange {
 
   }
 
+  /// <summary>
+  /// [Example]{"account_id": "account::USA:2132231"}
+  /// </summary>
   public sealed partial class BalanceRequest : pb::IMessage<BalanceRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -782,7 +788,7 @@ namespace Gendocu.SpotExchange {
   }
 
   /// <summary>
-  /// [Example]{"account_id": "asds-fdsasd12-213-231"}
+  /// [Example]{"account_id": "account::USA:2132231"}
   /// </summary>
   public sealed partial class BalanceResponse : pb::IMessage<BalanceResponse>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
